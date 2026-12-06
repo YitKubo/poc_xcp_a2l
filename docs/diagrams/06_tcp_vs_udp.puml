@@ -2,14 +2,14 @@
 skinparam shadowing false
 title XCP on Ethernet: ヘッダ(LEN,CTR)は同じ、運ぶ方法だけが違う
 
-rectangle "UDP（このサンプルの既定）" as U {
-  card "1 コマンド = 1 データグラム\n接続の手続きなし\n欠落しても再送されない\n(CTR の飛びで検知)\n軽くて速い" as u1
+rectangle "TCP（このサンプルの既定）" as T {
+  card "接続を張ってから通信\n届くこと・順序を保証\n欠落は OS が再送するので起きない\n切断を OS が知らせる\nストリームなので\nLEN で区切りを読む" as t1
 }
-rectangle "TCP" as T {
-  card "接続を張ってから通信\n届くこと・順序を保証\n再送のぶん遅延が揺れる\nストリームなので\nLEN で区切りを読む" as t1
+rectangle "UDP" as U {
+  card "1 コマンド = 1 データグラム\n接続の手続きなし\n欠落しても再送されない\n(CTR の飛びで検知)\n軽くて速い" as u1
 }
 note bottom
   XCP の中身 (CONNECT, SHORT_UPLOAD, DAQ ...) は完全に同じ。
-  pytest --xcp-transport tcp で切り替えて、両方通ることを確認できる。
+  pytest --xcp-transport udp で切り替えて、両方通ることを確認できる。
 end note
 @enduml

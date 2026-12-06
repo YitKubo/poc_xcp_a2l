@@ -15,14 +15,19 @@ static void on_signal(int s) { (void)s; g_run = 0; }
 int main(int argc, char **argv) {
     const char *registry = "silkit://localhost:8501";
     const char *config = NULL;
-    bool use_tcp = false;
+    bool use_tcp = true; /* 既定は TCP（取りこぼしがなく、SILS では扱いやすい）。UDP は --xcp-transport udp */
     int port = 5555;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--registry") && i + 1 < argc) registry = argv[++i];
         else if (!strcmp(argv[i], "--silkit-config") && i + 1 < argc) config = argv[++i];
-        else if (!strcmp(argv[i], "--xcp-transport") && i + 1 < argc) use_tcp = !strcmp(argv[++i], "tcp");
+        else if (!strcmp(argv[i], "--xcp-transport") && i + 1 < argc) {
+            const char *t = argv[++i];
+            if (!strcmp(t, "tcp")) use_tcp = true;
+            else if (!strcmp(t, "udp")) use_tcp = false;
+            else { fprintf(stderr, "unknown transport '%s' (tcp|udp)\n", t); return 2; }
+        }
         else if (!strcmp(argv[i], "--xcp-port") && i + 1 < argc) port = atoi(argv[++i]);
-        else { fprintf(stderr, "usage: vecu [--registry URI] [--silkit-config FILE] [--xcp-transport udp|tcp] [--xcp-port N]\n"); return 2; }
+        else { fprintf(stderr, "usage: vecu [--registry URI] [--silkit-config FILE] [--xcp-transport tcp|udp] [--xcp-port N]\n"); return 2; }
     }
     signal(SIGINT, on_signal);
     signal(SIGTERM, on_signal);

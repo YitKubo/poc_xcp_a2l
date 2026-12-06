@@ -16,11 +16,12 @@
 | `test_06_closed_loop.py` | ステップ応答と外乱抑制が基準を満たす（ポーリングで計測） |
 | `test_07_daq_measure.py` | DAQ で 10ms ごとに取れ、CSV が残る（応用） |
 | `test_08_poll_vs_daq.py` | ポーリングと DAQ を比較（重複・取りこぼし）（応用） |
+| `test_09_ram_write.py` | RAM ライト。`g_ki` を 0 にすると外乱から戻らない（[10 章](10_calibration_write.md)） |
 
 ## 実行するコマンド
 ```bash
-pytest                          # 全部（約 40 秒）
-pytest --xcp-transport tcp      # TCP で全部
+pytest                          # 全部（約 55 秒）
+pytest --xcp-transport udp      # UDP で全部（既定は TCP）
 pytest tests/test_06_closed_loop.py -k disturbance
 ```
 
@@ -49,4 +50,4 @@ assert last_1s == approx(1000, rel=0.01)             # 最後の 1 秒の平均�
 
 ## 確認クイズ
 1. 閾値（15% や ±1%）を変えるとどのテストが先に落ちますか？ 試してみましょう。
-2. `g_ki` を 0 にしたら `test_disturbance_rejection` はどうなると思いますか？（RAM 書き込みは未実装なので、`ctrl.c` の初期値を変えて試す）
+2. `g_ki` を 0 にしたら `test_disturbance_rejection` はどうなると思いますか？（`xcp.write("g_ki", 0.0)` で試せます。[10 章](10_calibration_write.md)）

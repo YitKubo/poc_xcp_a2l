@@ -24,7 +24,7 @@ node "sil-kit-registry" as R
 file "vecu.a2l\n(ビルド生成物)" as A2L
 file "vecu_plant.dbc" as DBC
 
-xc <--> xcpif : XCP on Ethernet\nUDP(既定) / TCP : 5555
+xc <--> xcpif : XCP on Ethernet\nTCP(既定) / UDP : 5555
 io <--> part : 仮想 CAN\n(SIL Kit)
 io ..> R : 接続先の仲介
 part ..> R

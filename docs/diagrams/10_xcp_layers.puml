@@ -1,0 +1,22 @@
+@startuml 10_xcp_layers
+skinparam shadowing false
+title 1 回の「RAM を読んで」は、層の入れ子で運ばれる（実測のバイト列）
+
+rectangle "Ethernet / IP / TCP(または UDP)\nOS が付けるヘッダ（XCP は関知しない）" as L0 {
+  rectangle "XCP on Ethernet ヘッダ（4 バイト）\nLEN=0008  CTR=0001   ← 08 00 01 00" as L1 {
+    rectangle "XCP パケット（コマンド）\nF4 04 00 00 14 20 02 00\nSHORT_UPLOAD / 4 バイト / 予約 / 拡張 0 / 番地 0x00022014" as L2
+  }
+}
+
+note bottom of L2
+  応答も同じ入れ子:  05 00 01 00 | FF 0A D7 A3 3C
+  ヘッダ(LEN=5, CTR=1) + 肯定(FF) + データ 4 バイト(= 0.02f)
+end note
+
+note right of L1
+  CAN 上の XCP なら、このヘッダは無く、
+  XCP パケットが CAN フレームの
+  データ部（最大 8 バイト）に直接入る
+  （一般論）
+end note
+@enduml

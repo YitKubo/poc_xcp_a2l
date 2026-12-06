@@ -7,7 +7,7 @@
 | XCP スレーブを別実装に | `vecu/src/xcp/xcp_if.c` と `cmake/FetchXCPlite.cmake` | 制御ロジック、A2L 生成、テスト |
 | XCP マスタを別ツール（CANape 等）に | `tests/helpers/xcp_client.py`（`read()`、`poll()`、`measure()` の中身） | VECU、Plant |
 | A2L 生成を別ツールに | `cmake/A2lGen.cmake` | VECU、テスト（A2L の形が同じなら） |
-| トランスポートを TCP に | 実行時に `--xcp-transport tcp` | 何も |
+| トランスポートを UDP に | 実行時に `--xcp-transport udp`（既定は tcp） | 何も |
 | 通信を CAN から Ethernet などに | `vecu/src/io/can_io.c` と `plant/.../participant.py`（SIL Kit は Ethernet も対応） | 制御ロジック、XCP |
 | Plant のモデルを替える | `plant/src/plant/model.py`（`step(duty, dt)` を持つクラスなら何でも） | VECU、通信 |
 | Plant を別言語・別ツールに | SIL Kit に参加すれば何でもよい（DBC に従うだけ） | VECU、テスト以外 |

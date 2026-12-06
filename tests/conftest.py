@@ -18,7 +18,7 @@ XCP_PORT = 5555
 
 
 def pytest_addoption(parser):
-    parser.addoption("--xcp-transport", default="udp", choices=["udp", "tcp"],
+    parser.addoption("--xcp-transport", default="tcp", choices=["tcp", "udp"],
                      help="XCP on Ethernet のトランスポート（VECU と pyXCP の両方に効く）")
 
 

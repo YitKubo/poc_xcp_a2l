@@ -32,7 +32,7 @@ class _Collector(DaqOnlinePolicy):
 
 
 class XcpClient:
-    def __init__(self, symbols: A2lSymbols, host="localhost", port=5555, protocol="UDP"):
+    def __init__(self, symbols: A2lSymbols, host="localhost", port=5555, protocol="TCP"):
         self.symbols = symbols
         cfg = {"Transport": {"Eth": {"host": host, "port": port, "protocol": protocol, "ipv6": False}}}
         self._app = create_application_from_config(cfg)
@@ -59,6 +59,14 @@ class XcpClient:
         s = self.symbols[name]
         raw = bytes(self.master.shortUpload(s.size, s.address, s.ext))
         return struct.unpack(s.fmt, raw)[0]
+
+    # --- RAM ライト（適合）。パラメータ（CHARACTERISTIC）だけ許可する ---
+    def write(self, name: str, value) -> None:
+        s = self.symbols[name]
+        if s.kind != "CHARACTERISTIC":
+            raise PermissionError(f"{name} は MEASUREMENT なので書き込めない（観測専用）")
+        self.master.setMta(s.address, s.ext)                     # 書き込み先を設定
+        self.master.download(struct.pack(s.fmt, value))          # DOWNLOAD
 
     # --- ポーリング計測（SHORT_UPLOAD の繰り返し。マスタが取りに行く）---
     def poll(self, names: list[str], seconds: float, interval: float = 0.0):

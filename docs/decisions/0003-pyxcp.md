@@ -13,7 +13,7 @@ pyXCP を XCP マスタ、pya2ldb（import 名 `pya2l`）を A2L の読み取り
 
 ## 理由
 - Python から使え、pytest との相性が良い
-- UDP/TCP の切り替えは設定の `protocol` だけ
+- TCP/UDP の切り替えは設定の `protocol` だけ
 - ヘルパ（`read`, `measure`）に包んだので、ツールを替えてもテストは変わらない
 - 注意: pyXCP の DAQ ポリシーは Master 生成時に渡す設計なので、`XcpClient` は 1 つのポリシーを使い回している
 

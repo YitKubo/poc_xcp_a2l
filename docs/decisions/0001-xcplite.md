@@ -12,7 +12,7 @@ VECU から変数を XCP で見せたい。XCP の実装を自分で書くのは
 XCPlite v2.0.1 を CMake の FetchContent でタグ固定して取り込む。
 
 ## 理由
-- ASAM XCP の実装で、Linux 上で XCP on Ethernet（UDP/TCP）と DAQ が動く
+- ASAM XCP の実装で、Linux 上で XCP on Ethernet（TCP/UDP）と DAQ が動く
 - 独自設計を避けるという要件に合う
 - A2L を実行時に作る機能もあるが、**ビルド時生成（a2ltool）の流れを学ぶため**このサンプルでは使わない
 - アドレス拡張の割り当ては `OPTION_CAL_SEGMENTS_ABS` で「絶対アドレス=0」にそろえた（a2ltool の既定に合わせるため）

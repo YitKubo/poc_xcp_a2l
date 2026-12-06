@@ -3,7 +3,7 @@
 SILS 環境で **XCP による RAM 計測** と **A2L による RAM リード** を、手を動かして理解するためのサンプルです。
 
 ```
-pytest ──XCP(UDP/TCP)──> VECU (C) <──SIL Kit 仮想CAN──> Plant (Python)
+pytest ──XCP(TCP 既定 / UDP)──> VECU (C) <──SIL Kit 仮想CAN──> Plant (Python)
 ```
 
 - VECU（C）: PI 制御 + XCPlite。ビルド時に a2ltool が ELF から **A2L を自動生成**
@@ -17,8 +17,8 @@ docker compose build
 docker compose run --rm dev bash      # 以降はコンテナ内
   uv sync
   cmake --preset default && cmake --build --preset default
-  pytest                              # 21 件が通れば成功（約 40 秒）
-  pytest --xcp-transport tcp          # TCP でも
+  pytest                              # 24 件が通れば成功（約 55 秒）
+  pytest --xcp-transport udp          # UDP でも
 ```
 
 ## ドキュメント

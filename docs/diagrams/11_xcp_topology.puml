@@ -1,0 +1,21 @@
+@startuml 11_xcp_topology
+skinparam shadowing false
+title 接続の形: 1 つのスレーブには同時に 1 つのマスタだけ
+
+node "マスタ（計測ツール / pytest）" as M {
+  component "接続 A" as ca
+  component "接続 B" as cb
+}
+node "ECU-A（スレーブ）\nA2L-A" as A
+node "ECU-B（スレーブ）\nA2L-B" as B
+node "別のマスタ\n(ロガーなど)" as M2
+
+ca --> A : XCP\n192.168.0.10:5555
+cb --> B : XCP\n192.168.0.11:5555
+M2 ..> A : 後から CONNECT / 要求\n→ 先のマスタが切断される\n(実測: UDP は両方エラー、\nTCP は応答がずれて誤った値が返る)
+
+note bottom of M
+  ECU が増えるたびに「接続」と「A2L」が 1 組ずつ増える。
+  ECU ごとに時計が違うので、時刻合わせは別に必要。
+end note
+@enduml
