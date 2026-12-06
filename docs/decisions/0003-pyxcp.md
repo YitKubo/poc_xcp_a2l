@@ -18,4 +18,4 @@ pyXCP を XCP マスタ、pya2ldb（import 名 `pya2l`）を A2L の読み取り
 - 注意: pyXCP の DAQ ポリシーは Master 生成時に渡す設計なので、`XcpClient` は 1 つのポリシーを使い回している
 
 ## 差し替えるには
-`tests/helpers/xcp_client.py` を書き換える。`read(name)` と `measure(names, seconds)` の形を保てばテストは無修正。
+`tests/helpers/xcp_client.py` を書き換える。`read(name)`、`poll(names, seconds)`、`measure(names, seconds)` の形を保てばテストは無修正。

@@ -1,6 +1,7 @@
-# 05 DAQ（周期計測）
+# 07 DAQ（周期計測・応用）
 
 ## この章で学ぶこと
+（前の [05 章](05_polling.md) のポーリングで足りない場面向けの応用です）
 - 「1 回読む」と「連続で受け取る」の違い
 - イベント（10ms タスク）と DAQ の関係
 
@@ -49,11 +50,11 @@ XCP で値を取る方法は 2 つあります。
 | 向く用途 | ゆっくり変わる値、状態確認、DAQ 設定前の動作確認 | 周期に同期した値、複数変数、高頻度 |
 
 ### 比べてみる
-`tests/test_04b_poll_vs_daq.py` が、10ms ごとに +1 される `task_counter` を 3 通りで読み、**連続サンプルの差**を数えます。
+`tests/test_08_poll_vs_daq.py` が、10ms ごとに +1 される `task_counter` を 3 通りで読み、**連続サンプルの差**を数えます。
 
 ```bash
-pytest tests/test_04b_poll_vs_daq.py
-cat build/reports/poll_vs_daq_04b.csv
+pytest tests/test_08_poll_vs_daq.py
+cat build/reports/poll_vs_daq_08.csv
 ```
 
 | 差 | 意味 |
@@ -92,8 +93,8 @@ poll(10ms),94,0,86,7      <- 10ms のつもりでも 7 回取りこぼした
 ## 実行するコマンド
 
 ```bash
-pytest tests/test_04_daq_measure.py
-cat build/reports/daq_04.csv | head
+pytest tests/test_07_daq_measure.py
+cat build/reports/daq_07.csv | head
 ```
 
 ## 期待される出力
@@ -102,7 +103,7 @@ timestamp,g_speed_meas,g_duty
 0,19.2000007...,11.5777988...
 12841178,25.7000007...,11.9220991...
 ```
-1 秒で約 100 行（10ms 周期）。`tests/test_04_daq_measure.py` が 80〜120 行であることを判定します。
+1 秒で約 100 行（10ms 周期）。`tests/test_07_daq_measure.py` が 80〜120 行であることを判定します。
 
 ## 見るべきところ
 - `tests/helpers/xcp_client.py` の `measure()`: pyXCP の `DaqList`（変数の並びとイベント番号）を作り、ポリシー（受信コールバック）でサンプルをためる。

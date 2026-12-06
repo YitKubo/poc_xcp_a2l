@@ -1,4 +1,4 @@
-"""04b: ポーリング（SHORT_UPLOAD の繰り返し）と DAQ を同じ変数で比べる。
+"""08: ポーリング（SHORT_UPLOAD の繰り返し）と DAQ を同じ変数で比べる。
 
 task_counter は 10ms ごとに必ず +1 される。だから「連続サンプルの差」を見れば、
 取りこぼし（差が 2 以上）や重複（差が 0）が分かる。
@@ -27,7 +27,7 @@ def test_daq_is_regular_but_polling_is_not(xcp, fresh_plant, report_dir):
         "poll(全力)": (len(poll_fast), Counter(d_fast)),
         "poll(10ms)": (len(poll_10ms), Counter(d_10ms)),
     }
-    with open(report_dir / "poll_vs_daq_04b.csv", "w", newline="") as f:
+    with open(report_dir / "poll_vs_daq_08.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["method", "samples", "delta0_duplicate", "delta1_ok", "delta2plus_missed"])
         for name, (n, c) in summary.items():

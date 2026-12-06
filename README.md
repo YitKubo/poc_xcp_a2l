@@ -17,7 +17,7 @@ docker compose build
 docker compose run --rm dev bash      # 以降はコンテナ内
   uv sync
   cmake --preset default && cmake --build --preset default
-  pytest                              # 19 件が通れば成功（約 35 秒）
+  pytest                              # 21 件が通れば成功（約 40 秒）
   pytest --xcp-transport tcp          # TCP でも
 ```
 

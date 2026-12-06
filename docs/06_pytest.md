@@ -11,14 +11,15 @@
 | `test_01_a2l.py` | A2L の番地が ELF と一致 |
 | `test_02_xcp_connect.py` | XCP につながる |
 | `test_03_ram_read.py` | RAM が読める。タスクが 100Hz で動く |
-| `test_04_daq_measure.py` | DAQ で 10ms ごとに取れ、CSV が残る |
-| `test_04b_poll_vs_daq.py` | ポーリングと DAQ を比較（重複・取りこぼし） |
+| `test_04_poll_measure.py` | ポーリングで 10ms ごとに取れ、CSV が残る |
 | `test_05_plant_control.py` | Plant の操作が CAN 越しに VECU の RAM に届く |
-| `test_06_closed_loop.py` | ステップ応答と外乱抑制が基準を満たす |
+| `test_06_closed_loop.py` | ステップ応答と外乱抑制が基準を満たす（ポーリングで計測） |
+| `test_07_daq_measure.py` | DAQ で 10ms ごとに取れ、CSV が残る（応用） |
+| `test_08_poll_vs_daq.py` | ポーリングと DAQ を比較（重複・取りこぼし）（応用） |
 
 ## 実行するコマンド
 ```bash
-pytest                          # 全部（約 35 秒）
+pytest                          # 全部（約 40 秒）
 pytest --xcp-transport tcp      # TCP で全部
 pytest tests/test_06_closed_loop.py -k disturbance
 ```
@@ -34,9 +35,9 @@ registry → vecu → plant(in-process) → xcp(接続)
 ## 判定の例（test_06）
 ```python
 fresh_plant.set_target(1000.0)                       # Plant を操作
-speeds = _speeds(xcp.measure(["g_speed_meas"], 5.0)) # XCP で VECU の RAM を計測
+speeds, last_1s = _speeds(xcp.poll(["g_speed_meas"], 5.0, interval=0.01))  # XCP（ポーリング）で RAM を計測
 assert speeds.max() < 1000 * 1.15                    # オーバーシュート < 15%
-assert np.mean(speeds[-100:]) == approx(1000, rel=0.01)  # 最後の 1 秒は ±1%
+assert last_1s == approx(1000, rel=0.01)             # 最後の 1 秒の平均は ±1%
 ```
 「操作」は Plant の Python API（SIL Kit 経由）、「観測」は XCP（RAM を直接）。
 **VECU のコードを一切変えずに**中の変数で合否が出せるのが XCP 計測の価値です。

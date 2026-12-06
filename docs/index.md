@@ -13,9 +13,10 @@
 | [02 ビルドと A2L 生成](02_build_a2l.md) | A2L が自動で作られる様子を読む | `cmake`, `a2ltool` |
 | [03 SIL Kit と CAN](03_silkit_can.md) | VECU と プラントをつなぐ | `sil-kit-registry`, `vecu`, `python -m plant` |
 | [04 XCP で RAM を読む](04_xcp_ram_read.md) | 通信のバイト列まで追う | `pytest`, `tcpdump` |
-| [05 DAQ 計測](05_daq.md) | 10ms ごとの連続計測 | `pytest` |
+| [05 ポーリング計測](05_polling.md) | SHORT_UPLOAD の繰り返しで連続計測。仕組みと限界 | `pytest` |
 | [06 pytest で操作と判定](06_pytest.md) | 合否を自動で出す | `pytest` |
-| [07 差し替えガイド](07_replace.md) | 部品を入れ替える | — |
+| [07 DAQ（応用）](07_daq.md) | ECU が送ってくる周期計測。ポーリングとの比較 | `pytest` |
+| [08 差し替えガイド](08_replace.md) | 部品を入れ替える | — |
 
 困ったら [用語集](glossary.md)。「なぜこの部品を選んだか」は [decisions/](decisions/) にあります。
 

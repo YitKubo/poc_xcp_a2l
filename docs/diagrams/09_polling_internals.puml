@@ -1,0 +1,26 @@
+@startuml 09_polling_internals
+skinparam shadowing false
+title ポーリング: マスタが取りに行く（VECU のタスクとは非同期）
+
+participant "pytest\n(マスタ)" as M
+participant "受信スレッド\n(XCPlite)" as R
+database "RAM\ng_speed_meas" as RAM
+participant "10ms タスク\n(VECU 本体)" as T
+
+loop 約 10ms ごと（マスタの sleep で決まる）
+  M -> M : 時刻 t を記録
+  M -> R : SHORT_UPLOAD (4B, 0x21060)
+  R -> R : ベース + 0x21060 = ポインタ
+  R -> RAM : memcpy 4 バイト
+  RAM --> R : 読めた値
+  R --> M : 値
+  M -> M : (t, 値) を保存
+end
+
+T -> RAM : 10ms ごとに更新\n(マスタとは無関係に動く)
+note over RAM
+  読んだ瞬間の値が返る。
+  更新の直前なら古い値、直後なら新しい値。
+  2 変数を別々に読むと別の瞬間のもの。
+end note
+@enduml
