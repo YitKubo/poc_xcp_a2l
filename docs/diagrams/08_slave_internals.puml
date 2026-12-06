@@ -1,0 +1,27 @@
+@startuml 08_slave_internals
+skinparam shadowing false
+title VECU 内の XCP スレーブ: 3 つの流れ
+
+participant "pytest\n(マスタ)" as M
+participant "受信スレッド\n(XCPlite)" as R
+participant "10ms タスク\n(VECU 本体)" as T
+queue "送信キュー\n(ロックなし)" as Q
+participant "送信スレッド\n(XCPlite)" as X
+
+== ① コマンド: 待ち受け型 ==
+M -> R : SHORT_UPLOAD (番地, 4B)
+note right of R : recv() で寝て待つ\n要求が来たら起きる
+R --> M : その瞬間の RAM 値
+
+== ② ③ DAQ: ECU 側イベント駆動の周期送信 ==
+M -> R : DAQ 設定 + START_STOP_SYNCH
+loop 10ms ごと（マスタは何も送らない）
+  T -> T : g_speed_meas, g_duty を更新
+  T -> Q : XcpEvent() → 値をコピーして積む
+  note right of T : ソケットには触らない\n制御タイミングを乱さない
+end
+loop 短い間隔
+  X -> Q : 溜まった分を覗く
+  X --> M : まとめて DAQ パケット送信
+end
+@enduml

@@ -60,6 +60,17 @@ class XcpClient:
         raw = bytes(self.master.shortUpload(s.size, s.address, s.ext))
         return struct.unpack(s.fmt, raw)[0]
 
+    # --- ポーリング計測（SHORT_UPLOAD の繰り返し。マスタが取りに行く）---
+    def poll(self, names: list[str], seconds: float, interval: float = 0.0):
+        """interval=0 なら全力で読み続ける。戻り値は (マスタ側の時刻[s], [値...]) のリスト。"""
+        rows = []
+        t0 = time.perf_counter()
+        while (now := time.perf_counter()) - t0 < seconds:
+            rows.append((now - t0, [self.read(n) for n in names]))
+            if interval:
+                time.sleep(interval)
+        return rows
+
     # --- DAQ 計測（イベント 0 = 10ms タスク）---
     def measure(self, names: list[str], seconds: float, event: int = 0):
         syms = [self.symbols[n] for n in names]

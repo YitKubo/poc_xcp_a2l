@@ -12,6 +12,7 @@
 | `test_02_xcp_connect.py` | XCP につながる |
 | `test_03_ram_read.py` | RAM が読める。タスクが 100Hz で動く |
 | `test_04_daq_measure.py` | DAQ で 10ms ごとに取れ、CSV が残る |
+| `test_04b_poll_vs_daq.py` | ポーリングと DAQ を比較（重複・取りこぼし） |
 | `test_05_plant_control.py` | Plant の操作が CAN 越しに VECU の RAM に届く |
 | `test_06_closed_loop.py` | ステップ応答と外乱抑制が基準を満たす |
 
