@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="844px" preserveAspectRatio="none" style="width:355px;height:844px;" version="1.1" viewBox="0 0 355 844" width="355px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="341" x="2" y="16.708">「変数の名前」が RAM の位置になるまで</text><!--MD5=[8e9b2d9d80e066cced8e5d90e9bdea61]
+entity c--><rect fill="#FEFECE" height="52.5938" style="stroke: #000000; stroke-width: 1.5;" width="104" x="114.5" y="28.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="84" x="124.5" y="51.9482">ソースコード</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="71" x="124.5" y="68.2451">float g_kp;</text><!--MD5=[9805a17437c21e8296e790ea7fec1f85]
+entity elf--><rect fill="#FEFECE" height="68.8906" style="stroke: #000000; stroke-width: 1.5;" width="184" x="74.5" y="173.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="112" x="84.5" y="196.9482">ELF のシンボル表</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="114" x="84.5" y="213.2451">g_kp = 0x22014</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="164" x="84.5" y="229.542">(リンク時の仮想アドレス)</text><!--MD5=[eb5e3242561ab862bde34bdcc28b230e]
+entity a2l--><rect fill="#FEFECE" height="68.8906" style="stroke: #000000; stroke-width: 1.5;" width="177" x="78" y="319.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="25" x="88" y="342.9482">A2L</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="157" x="88" y="359.2451">CHARACTERISTIC g_kp</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="121" x="88" y="375.542">アドレス 0x22014</text><!--MD5=[4a64402ed8a26c6b791644cfc21f7ef8]
+entity xcp--><rect fill="#FEFECE" height="68.8906" style="stroke: #000000; stroke-width: 1.5;" width="168" x="82.5" y="480.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="145" x="92.5" y="503.9482">XCP SHORT_UPLOAD</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="148" x="92.5" y="520.2451">アドレス 0x00022014</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="113" x="92.5" y="536.542">+ アドレス拡張 0</text><!--MD5=[86bcb769366fd3cf48170f656eee3c0e]
+entity ram--><rect fill="#FEFECE" height="73.5469" style="stroke: #000000; stroke-width: 1.5;" width="209" x="62" y="641.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="112" x="72" y="664.9482">VECU のプロセス</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="189" x="72" y="681.2451">ロード先(ベース) + 0x22014</text><text fill="#000000" font-family="sans-serif" font-size="18" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="126" x="72" y="701.2549">実際のポインタ</text><path d="M38,776.9531 L38,832.3516 A0,0 0 0 0 38,832.3516 L295,832.3516 A0,0 0 0 0 295,832.3516 L295,786.9531 L285,776.9531 L170.5,776.9531 L166.5,716.0031 L162.5,776.9531 L38,776.9531 A0,0 0 0 0 38,776.9531 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M285,776.9531 L285,786.9531 L295,786.9531 L285,776.9531 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="219" x="44" y="794.02">ASLR でロード先が毎回変わっても、</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="236" x="44" y="809.1528">A2L のアドレスは「ベースからの距離」</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="104" x="44" y="824.2856">なので有効なまま</text><!--MD5=[9ef5dc92a3eb7ca7854f08743a292d4d]
+link c to elf--><path d="M166.5,82.0731 C166.5,105.7331 166.5,141.2331 166.5,168.4231 " fill="none" id="c-&gt;elf" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="166.5,173.7431,170.5,164.7431,166.5,168.7431,162.5,164.7431,166.5,173.7431" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="22" x="176" y="125.02">gcc</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="39" x="167.5" y="140.1528">リンク</text><!--MD5=[22b5558f8d0e1a78e795729536a67be0]
+link elf to a2l--><path d="M166.5,243.2131 C166.5,264.6131 166.5,292.3531 166.5,314.6531 " fill="none" id="elf-&gt;a2l" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="166.5,319.9031,170.5,310.9031,166.5,314.9031,162.5,310.9031,166.5,319.9031" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="43" x="167.5" y="286.02">a2ltool</text><!--MD5=[fdad67edb21f54e6ae7c58fbe6cfbba9]
+link a2l to xcp--><path d="M166.5,389.1731 C166.5,414.4731 166.5,449.1431 166.5,475.6031 " fill="none" id="a2l-&gt;xcp" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="166.5,480.7831,170.5,471.7831,166.5,475.7831,162.5,471.7831,166.5,480.7831" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="57" x="171.5" y="432.02">pytest が</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="65" x="167.5" y="447.1528">名前で検索</text><!--MD5=[2932b117400acb6b5f38c2de553f01bb]
+link xcp to ram--><path d="M166.5,550.3131 C166.5,575.4531 166.5,609.8831 166.5,636.6531 " fill="none" id="xcp-&gt;ram" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="166.5,641.9031,170.5,632.9031,166.5,636.9031,162.5,632.9031,166.5,641.9031" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="61" x="176" y="593.02">XCPlite が</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="78" x="167.5" y="608.1528">ベースを足す</text><!--MD5=[d76ae6ee9576648b97e89fed0b9b1d7c]
+@startuml 03_addressing
+skinparam shadowing false
+title 「変数の名前」が RAM の位置になるまで
+
+rectangle "ソースコード\nfloat g_kp;" as c
+rectangle "ELF のシンボル表\ng_kp = 0x22014\n(リンク時の仮想アドレス)" as elf
+rectangle "A2L\nCHARACTERISTIC g_kp\nアドレス 0x22014" as a2l
+rectangle "XCP SHORT_UPLOAD\nアドレス 0x00022014\n+ アドレス拡張 0" as xcp
+rectangle "VECU のプロセス\nロード先(ベース) + 0x22014\n= 実際のポインタ" as ram
+
+c - -> elf : gcc\nリンク
+elf - -> a2l : a2ltool
+a2l - -> xcp : pytest が\n名前で検索
+xcp - -> ram : XCPlite が\nベースを足す
+note bottom of ram
+  ASLR でロード先が毎回変わっても、
+  A2L のアドレスは「ベースからの距離」
+  なので有効なまま
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

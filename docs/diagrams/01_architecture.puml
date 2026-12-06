@@ -1,0 +1,35 @@
+@startuml 01_architecture
+skinparam shadowing false
+skinparam componentStyle rectangle
+title 全体構成（pytest が試験官、VECU が試験対象、Plant が試験環境）
+
+rectangle "pytest（Python）" as T {
+  component "tests/test_*.py" as tests
+  component "XcpClient\n(pyXCP + pya2l)" as xc
+  tests --> xc
+}
+rectangle "VECU（C）" as V {
+  component "app/ctrl.c\n制御ロジック(PI)" as ctrl
+  component "io/can_io.c\nSIL Kit CAN" as io
+  component "xcp/xcp_if.c\nXCPlite" as xcpif
+  ctrl <-- io
+  ctrl --> xcpif : 変数(RAM)を\n見せるだけ
+}
+rectangle "Plant（Python）" as P {
+  component "participant.py\nCAN 入出力" as part
+  component "model.py\nモータモデル" as model
+  part --> model
+}
+node "sil-kit-registry" as R
+file "vecu.a2l\n(ビルド生成物)" as A2L
+file "vecu_plant.dbc" as DBC
+
+xc <--> xcpif : XCP on Ethernet\nUDP(既定) / TCP : 5555
+io <--> part : 仮想 CAN\n(SIL Kit)
+io ..> R : 接続先の仲介
+part ..> R
+xc ..> A2L : 名前→アドレス
+part ..> DBC : 信号の定義
+io ..> DBC : 信号の定義\n(Cコードを生成)
+tests ..> part : set_target()\nset_load()
+@enduml

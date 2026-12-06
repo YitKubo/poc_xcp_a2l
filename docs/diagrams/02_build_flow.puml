@@ -1,0 +1,23 @@
+@startuml 02_build_flow
+skinparam shadowing false
+title ビルドの流れ（A2L は ELF から自動生成）
+
+file "ctrl.c / main.c ..." as src
+file "vecu_plant.dbc" as dbc
+file "template.a2l\n(枠だけ)" as tpl
+rectangle "cantools" as ct
+rectangle "gcc (-g)" as gcc
+file "vecu_plant.c/h" as gen
+file "vecu (ELF)\n機械語 + DWARF" as elf
+rectangle "a2ltool" as a2lt
+file "vecu.a2l" as a2l
+
+dbc --> ct
+ct --> gen
+src --> gcc
+gen --> gcc
+gcc --> elf
+elf --> a2lt : 変数名・型・アドレス
+tpl --> a2lt
+a2lt --> a2l : POST_BUILD で実行
+@enduml

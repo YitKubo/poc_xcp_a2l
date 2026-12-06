@@ -1,0 +1,6 @@
+{
+  "name": "xcp-a2l-sils",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "dev",
+  "workspaceFolder": "/work"
+}

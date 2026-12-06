@@ -1,0 +1,18 @@
+@startuml 07_can_loop_seq
+skinparam shadowing false
+title 閉ループ（10ms ごとに VECU→Plant→VECU）
+
+participant "VECU (C)" as V
+participant "SIL Kit\n仮想 CAN" as B
+participant "Plant (Python)" as P
+
+loop 10ms ごと (VECU がペースを作る)
+  V -> V : 入力を取り込む / PI 演算 (ctrl_step)
+  V -> B : VecuCmd 0x100 {Duty}
+  B -> P : VecuCmd
+  P -> P : model.step(duty, 10ms)
+  P -> B : PlantStatus 0x200 {SpeedMeas}
+  P -> B : TargetCmd 0x300 {TargetSpeed}
+  B -> V : 受信（次の周期で使う）
+end
+@enduml

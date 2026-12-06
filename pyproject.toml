@@ -1,0 +1,17 @@
+[project]
+name = "xcp-a2l-sils"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "pyxcp",        # XCP マスタ
+  "pya2ldb",      # A2L を読む
+  "cantools",     # DBC の encode/decode と C コード生成
+  "pytest",
+  "pyelftools",
+  "numpy",   # ELF のシンボルを読む（A2L との突き合わせ用）
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+pythonpath = ["plant/src", "tests"]

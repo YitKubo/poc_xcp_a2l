@@ -1,0 +1,20 @@
+VERSION "1.0"
+
+NS_ :
+
+BS_:
+
+BU_: VECU PLANT
+
+BO_ 256 VecuCmd: 8 VECU
+ SG_ Duty : 0|16@1+ (0.01,0) [0|100] "%" PLANT
+
+BO_ 512 PlantStatus: 8 PLANT
+ SG_ SpeedMeas : 0|16@1- (0.1,0) [-3000|3000] "rpm" VECU
+
+BO_ 768 TargetCmd: 8 PLANT
+ SG_ TargetSpeed : 0|16@1- (0.1,0) [0|3000] "rpm" VECU
+
+CM_ BO_ 256 "VECU -> Plant: motor drive duty";
+CM_ BO_ 512 "Plant -> VECU: measured motor speed";
+CM_ BO_ 768 "Test bench (Plant side) -> VECU: speed target";

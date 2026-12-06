@@ -1,0 +1,20 @@
+@startuml 03_addressing
+skinparam shadowing false
+title 「変数の名前」が RAM の位置になるまで
+
+rectangle "ソースコード\nfloat g_kp;" as c
+rectangle "ELF のシンボル表\ng_kp = 0x22014\n(リンク時の仮想アドレス)" as elf
+rectangle "A2L\nCHARACTERISTIC g_kp\nアドレス 0x22014" as a2l
+rectangle "XCP SHORT_UPLOAD\nアドレス 0x00022014\n+ アドレス拡張 0" as xcp
+rectangle "VECU のプロセス\nロード先(ベース) + 0x22014\n= 実際のポインタ" as ram
+
+c --> elf : gcc\nリンク
+elf --> a2l : a2ltool
+a2l --> xcp : pytest が\n名前で検索
+xcp --> ram : XCPlite が\nベースを足す
+note bottom of ram
+  ASLR でロード先が毎回変わっても、
+  A2L のアドレスは「ベースからの距離」
+  なので有効なまま
+end note
+@enduml

@@ -1,0 +1,6 @@
+# SIL Kit 参加者の設定（空でも動く。ログレベルだけ指定）
+Description: xcp-a2l SILS
+Logging:
+  Sinks:
+    - Type: Stdout
+      Level: Warn

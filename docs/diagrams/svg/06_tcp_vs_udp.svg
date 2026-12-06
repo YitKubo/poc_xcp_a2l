@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="279px" preserveAspectRatio="none" style="width:606px;height:279px;" version="1.1" viewBox="0 0 606 279" width="606px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="541" x="44.5" y="16.708">XCP on Ethernet: ヘッダ(LEN,CTR)は同じ、運ぶ方法だけが違う</text><!--MD5=[c7e2eff8cb3936e8394e3dcf771faf0a]
+cluster U--><rect fill="#FFFFFF" height="138" style="stroke: #000000; stroke-width: 1.5;" width="238" x="357.5" y="44.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="186" x="383.5" y="59.9482">UDP（このサンプルの既定）</text><!--MD5=[c695eb293979bb911e94bfceed00f0b8]
+cluster T--><rect fill="#FFFFFF" height="138" style="stroke: #000000; stroke-width: 1.5;" width="206" x="127.5" y="44.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="31" x="215" y="59.9482">TCP</text><!--MD5=[d663b6257da32888a32bf1f01218e61a]
+entity u1--><rect fill="#FEFECE" height="87.4844" style="stroke: #000000; stroke-width: 1.5;" width="206" x="373.5" y="79.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="186" x="383.5" y="95.9482">1 コマンド = 1 データグラム</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="112" x="383.5" y="112.2451">接続の手続きなし</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="154" x="383.5" y="128.542">欠落しても再送されない</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="127" x="383.5" y="144.8389">(CTR の飛びで検知)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="70" x="383.5" y="161.1357">軽くて速い</text><!--MD5=[8da875ec3a30fba0e772ed75d73757ad]
+entity t1--><rect fill="#FEFECE" height="87.4844" style="stroke: #000000; stroke-width: 1.5;" width="174" x="143.5" y="79.9531"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="140" x="153.5" y="95.9482">接続を張ってから通信</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="140" x="153.5" y="112.2451">届くこと・順序を保証</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="154" x="153.5" y="128.542">再送のぶん遅延が揺れる</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="112" x="153.5" y="144.8389">ストリームなので</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="128" x="153.5" y="161.1357">LEN で区切りを読む</text><path d="M6,226.9531 L6,267.2188 A0,0 0 0 0 6,267.2188 L455,267.2188 A0,0 0 0 0 455,267.2188 L455,236.9531 L445,226.9531 L234.5,226.9531 L230.5,167.2931 L226.5,226.9531 L6,226.9531 A0,0 0 0 0 6,226.9531 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M445,226.9531 L445,236.9531 L455,236.9531 L445,226.9531 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="406" x="12" y="244.02">XCP の中身 (CONNECT, SHORT_UPLOAD, DAQ ...) は完全に同じ。</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="428" x="12" y="259.1528">pytest --xcp-transport tcp で切り替えて、両方通ることを確認できる。</text><!--MD5=[6be48668f4439f781774c8a362bd479e]
+@startuml 06_tcp_vs_udp
+skinparam shadowing false
+title XCP on Ethernet: ヘッダ(LEN,CTR)は同じ、運ぶ方法だけが違う
+
+rectangle "UDP（このサンプルの既定）" as U {
+  card "1 コマンド = 1 データグラム\n接続の手続きなし\n欠落しても再送されない\n(CTR の飛びで検知)\n軽くて速い" as u1
+}
+rectangle "TCP" as T {
+  card "接続を張ってから通信\n届くこと・順序を保証\n再送のぶん遅延が揺れる\nストリームなので\nLEN で区切りを読む" as t1
+}
+note bottom
+  XCP の中身 (CONNECT, SHORT_UPLOAD, DAQ ...) は完全に同じ。
+  pytest - -xcp-transport tcp で切り替えて、両方通ることを確認できる。
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

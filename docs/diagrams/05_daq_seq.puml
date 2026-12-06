@@ -1,0 +1,18 @@
+@startuml 05_daq_seq
+skinparam shadowing false
+title DAQ（周期計測）: 一度設定すれば VECU が勝手に送り続ける
+
+participant "pytest" as M
+participant "VECU" as S
+participant "10ms タスク" as T
+
+M -> S : ALLOC_DAQ / ALLOC_ODT / WRITE_DAQ ...\n(どの変数を・どのイベントで)
+M -> S : SET_DAQ_LIST_MODE (event 0)
+M -> S : START_STOP_SYNCH (開始)
+loop 10ms ごと
+  T -> T : g_speed_meas, g_duty を更新
+  T -> S : XcpEvent(task_10ms)
+  S --> M : DAQ パケット (値 + タイムスタンプ)
+end
+M -> S : START_STOP_SYNCH (停止)
+@enduml

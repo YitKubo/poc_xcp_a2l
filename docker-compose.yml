@@ -1,0 +1,11 @@
+services:
+  dev:
+    build: .devcontainer
+    volumes:
+      - ".:/work"
+      - "venv:/opt/venv"        # Python 仮想環境はコンテナ再起動後も残す
+    working_dir: /work
+    cap_add: [NET_RAW, NET_ADMIN]   # tcpdump で XCP 通信を観察するため
+    command: bash
+volumes:
+  venv:

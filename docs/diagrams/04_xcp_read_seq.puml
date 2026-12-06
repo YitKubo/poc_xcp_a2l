@@ -1,0 +1,15 @@
+@startuml 04_xcp_read_seq
+skinparam shadowing false
+title RAM リード（CONNECT → SHORT_UPLOAD → DISCONNECT）
+
+participant "pytest\n(pyXCP master)" as M
+participant "VECU\n(XCPlite slave)" as S
+
+M -> S : CONNECT  [FF 00]
+S --> M : 0xFF + 能力(MAX_CTO=248, MAX_DTO=512, ...)
+note over M : A2L から g_kp の\nアドレス 0x22014, FLOAT32 を引く
+M -> S : SHORT_UPLOAD  [F4 04 00 00 14 20 02 00]\n(4 バイト, 拡張0, アドレス)
+S --> M : 0xFF 0A D7 A3 3C  (= 0.02f)
+M -> S : DISCONNECT [FE]
+S --> M : 0xFF
+@enduml
